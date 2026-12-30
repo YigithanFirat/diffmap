@@ -7,21 +7,19 @@ branding:
 
 inputs:
   base:
-    description: "Base git ref to compare against (defaults to PR base SHA or main)"
+    description: "Base git ref to compare against (defaults to PR base SHA)"
     required: false
-    default: "origin/main"
   head:
-    description: "Head git ref to compare (defaults to HEAD)"
+    description: "Head git ref to compare (defaults to PR head SHA)"
     required: false
-    default: "HEAD"
   format:
     description: "Output format: markdown | json | terminal"
     required: false
     default: "markdown"
-
-outputs:
-  report:
-    description: "Generated impact analysis report"
+  token:
+    description: "GitHub token for posting or updating PR comments"
+    required: false
+    default: "${{ github.token }}"
 
 runs:
   using: "node20"

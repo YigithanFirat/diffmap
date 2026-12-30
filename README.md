@@ -30,17 +30,24 @@ flowchart LR
 ## Quick Start
 
 ```bash
-# Analyze changes against main
+# Analyze changes against main (or default branch)
 npx diffmap main..HEAD
+
+# Analyze uncommitted local changes or staged changes
+npx diffmap --working
+npx diffmap --staged
 
 # Output a Mermaid markdown report for PR descriptions
 npx diffmap main..HEAD --format markdown
 
 # Output machine-readable JSON for CI pipelines
 npx diffmap main..HEAD --format json
+
+# Fail CI if blast-radius risk reaches high or critical
+npx diffmap origin/main...HEAD --fail-on-risk high
 ```
 
-## GitHub Action (Coming in v0.1)
+## GitHub Action
 
 ```yaml
 name: PR Impact Map
@@ -65,23 +72,28 @@ jobs:
 src/
 ├── cli.ts                # CLI entrypoint (diffmap <range>)
 ├── index.ts              # Programmatic API
-├── git/diff.ts           # Git diff & changed line/hunk extraction
-├── parser/index.ts       # AST symbol & import/reference extractor
-├── graph/impact.ts       # Dependency graph & blast-radius traversal
+├── types.ts              # Shared domain types
+├── git/diff.ts           # Git diff hunk parser & tracked file scanner
+├── parser/
+│   ├── index.ts          # TypeScript/JS AST symbol & import extractor
+│   └── resolver.ts       # Relative, ESM .js->.ts, barrel & tsconfig paths resolver
+├── graph/impact.ts       # Symbol-aware blast-radius traversal & risk scorer
+├── github/action.ts      # GitHub Action PR comment upserter & step summary
 └── reporters/
-    ├── terminal.ts       # Human-friendly terminal tree reporter
+    ├── terminal.ts       # Colorized terminal tree & risk reporter
     └── mermaid.ts        # Mermaid diagram + PR markdown reporter
 ```
 
 ## Roadmap
 
 - [x] Repository scaffold, TypeScript toolchain, CI & test setup
-- [ ] Git diff hunk & changed-file parser
-- [ ] TypeScript / JavaScript AST symbol & import graph engine
-- [ ] Blast-radius traversal & affected test discovery
-- [ ] Terminal tree & Mermaid PR markdown reporters
-- [ ] GitHub Action PR auto-commenter
+- [x] Git diff hunk & changed-file parser (`--staged`, `--working`, ranges)
+- [x] TypeScript / JavaScript AST symbol & import graph engine (`tsconfig.json` paths + barrel re-exports)
+- [x] Symbol-aware blast-radius traversal, risk scoring & affected test discovery
+- [x] Terminal tree & Mermaid PR markdown reporters
+- [x] GitHub Action PR auto-commenter (in-place updates via `<!-- diffmap-report -->`)
 - [ ] Python & Go language support via WASM Tree-sitter
+- [ ] Interactive HTML graph export & npm publish (`v0.1.0`)
 
 ## Local Development
 

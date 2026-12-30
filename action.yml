@@ -1,0 +1,28 @@
+name: "diffmap — PR Blast-Radius Analyzer"
+description: "Analyze git diffs at the AST level and post a visual impact map and affected tests on Pull Requests."
+author: "Yigithan Firat"
+branding:
+  icon: "git-pull-request"
+  color: "blue"
+
+inputs:
+  base:
+    description: "Base git ref to compare against (defaults to PR base SHA or main)"
+    required: false
+    default: "origin/main"
+  head:
+    description: "Head git ref to compare (defaults to HEAD)"
+    required: false
+    default: "HEAD"
+  format:
+    description: "Output format: markdown | json | terminal"
+    required: false
+    default: "markdown"
+
+outputs:
+  report:
+    description: "Generated impact analysis report"
+
+runs:
+  using: "node20"
+  main: "dist/cli.js"

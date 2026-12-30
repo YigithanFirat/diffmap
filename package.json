@@ -1,0 +1,67 @@
+{
+  "name": "diffmap",
+  "version": "0.1.0",
+  "description": "AST-based PR blast-radius and impact analyzer for CLI and GitHub Actions",
+  "keywords": [
+    "git",
+    "diff",
+    "ast",
+    "tree-sitter",
+    "code-review",
+    "pull-request",
+    "blast-radius",
+    "impact-analysis",
+    "mermaid",
+    "github-action",
+    "cli"
+  ],
+  "homepage": "https://github.com/YigithanFirat/diffmap#readme",
+  "bugs": {
+    "url": "https://github.com/YigithanFirat/diffmap/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YigithanFirat/diffmap.git"
+  },
+  "license": "MIT",
+  "author": "Yigithan Firat",
+  "type": "module",
+  "bin": {
+    "diffmap": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "start": "node dist/cli.js"
+  },
+  "dependencies": {
+    "commander": "^13.1.0",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.0.0"
+  }
+}

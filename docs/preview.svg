@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-label="diffmap interactive HTML blast-radius impact map preview">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#30363d" opacity="0.55" />
+    </pattern>
+    <marker id="arrow-active" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6e7681" />
+    </marker>
+    <clipPath id="window-clip">
+      <rect x="0" y="0" width="1200" height="660" rx="14" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#window-clip)">
+    <!-- Background -->
+    <rect width="1200" height="660" fill="#0d1117" />
+
+    <!-- Top Header -->
+    <rect width="1200" height="58" fill="#161b22" />
+    <line x1="0" y1="58" x2="1200" y2="58" stroke="#30363d" stroke-width="1" />
+
+    <!-- Traffic lights -->
+    <circle cx="24" cy="29" r="6" fill="#ff5f56" />
+    <circle cx="44" cy="29" r="6" fill="#ffbd2e" />
+    <circle cx="64" cy="29" r="6" fill="#27c93f" />
+
+    <!-- Brand & badges -->
+    <text x="90" y="35" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="700">diffmap</text>
+    <rect x="174" y="16" width="96" height="26" rx="6" fill="#1f2630" stroke="#30363d" />
+    <text x="222" y="33" text-anchor="middle" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">main..HEAD</text>
+
+    <rect x="282" y="16" width="128" height="26" rx="13" fill="rgba(210,153,34,0.16)" stroke="#d29922" />
+    <text x="346" y="33" text-anchor="middle" fill="#e3b341" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700">MEDIUM (42/100)</text>
+
+    <!-- Search & Filter Pills -->
+    <rect x="650" y="15" width="210" height="28" rx="6" fill="#0d1117" stroke="#30363d" />
+    <text x="664" y="33" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">Filter files or symbols...</text>
+
+    <rect x="872" y="16" width="44" height="26" rx="6" fill="#58a6ff" />
+    <text x="894" y="33" text-anchor="middle" fill="#0d1117" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="700">All</text>
+
+    <rect x="922" y="16" width="68" height="26" rx="6" fill="#1f2630" stroke="#30363d" />
+    <text x="956" y="33" text-anchor="middle" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5">Changed</text>
+
+    <rect x="996" y="16" width="70" height="26" rx="6" fill="#1f2630" stroke="#30363d" />
+    <text x="1031" y="33" text-anchor="middle" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5">Impacted</text>
+
+    <rect x="1072" y="16" width="72" height="26" rx="6" fill="#1f2630" stroke="#30363d" />
+    <text x="1108" y="33" text-anchor="middle" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5">Entrypoint</text>
+
+    <rect x="1150" y="16" width="38" height="26" rx="6" fill="#1f2630" stroke="#30363d" />
+    <text x="1169" y="33" text-anchor="middle" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5">Tests</text>
+
+    <!-- Metrics Strip -->
+    <rect y="58" width="1200" height="40" fill="#161b22" />
+    <line x1="0" y1="98" x2="1200" y2="98" stroke="#30363d" stroke-width="1" />
+
+    <text x="24" y="83" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="700">1</text>
+    <text x="38" y="83" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">Changed</text>
+
+    <text x="112" y="83" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="700">5</text>
+    <text x="126" y="83" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">Impacted</text>
+
+    <text x="202" y="83" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="700">2</text>
+    <text x="216" y="83" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">Entrypoints</text>
+
+    <text x="308" y="83" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="700">2</text>
+    <text x="322" y="83" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">Affected Tests</text>
+
+    <!-- Legend -->
+    <circle cx="848" cy="78" r="4.5" fill="#f85149" />
+    <text x="860" y="82" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">Changed</text>
+    <circle cx="932" cy="78" r="4.5" fill="#d29922" />
+    <text x="944" y="82" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">Impacted</text>
+    <circle cx="1020" cy="78" r="4.5" fill="#a371f7" />
+    <text x="1032" y="82" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">Entrypoint</text>
+    <circle cx="1116" cy="78" r="4.5" fill="#3fb950" />
+    <text x="1128" y="82" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">Test</text>
+
+    <!-- Left Graph Canvas -->
+    <rect x="0" y="98" width="846" height="562" fill="url(#grid)" />
+
+    <!-- Edges -->
+    <!-- token.ts -> middleware/auth.ts -->
+    <path d="M 244 298 C 286 298, 286 238, 326 238" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow-active)" />
+    <text x="285" y="256" text-anchor="middle" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">verifyToken</text>
+
+    <!-- token.ts -> tests/auth.test.ts -->
+    <path d="M 244 316 C 286 316, 286 438, 326 438" fill="none" stroke="#58a6ff" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-active)" />
+    <text x="286" y="392" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">verifyToken</text>
+
+    <!-- middleware/auth.ts -> routes/billing.ts -->
+    <path d="M 546 228 C 580 228, 580 182, 608 182" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow-active)" />
+    <text x="577" y="192" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">requireAuth</text>
+
+    <!-- middleware/auth.ts -> routes/profile.ts -->
+    <path d="M 546 246 C 580 246, 580 296, 608 296" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow-active)" />
+
+    <!-- routes/billing.ts -> tests/billing.test.ts -->
+    <path d="M 718 214 C 718 330, 718 355, 718 398" fill="none" stroke="#58a6ff" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-active)" />
+
+    <!-- Depth 0: Changed Node (selected) -->
+    <g transform="translate(34, 276)">
+      <rect width="210" height="62" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="2.5" />
+      <rect width="6" height="62" rx="3" fill="#f85149" />
+      <text x="16" y="26" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700">src/auth/token.ts</text>
+      <text x="16" y="46" fill="#ffa198" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">verifyToken, TokenClaims</text>
+    </g>
+
+    <!-- Depth 1: Impacted Module -->
+    <g transform="translate(328, 208)">
+      <rect width="218" height="62" rx="8" fill="#161b22" stroke="#d29922" stroke-width="1.8" />
+      <rect width="6" height="62" rx="3" fill="#d29922" />
+      <text x="16" y="26" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">src/middleware/auth.ts</text>
+      <text x="16" y="46" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">&lt;- verifyToken</text>
+    </g>
+
+    <!-- Depth 1: Test -->
+    <g transform="translate(328, 408)">
+      <rect width="218" height="62" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.8" />
+      <rect width="6" height="62" rx="3" fill="#3fb950" />
+      <text x="16" y="26" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">tests/auth.test.ts</text>
+      <text x="16" y="46" fill="#7ee787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">test (depth 1)</text>
+    </g>
+
+    <!-- Depth 2: Entrypoint 1 -->
+    <g transform="translate(610, 152)">
+      <rect width="214" height="62" rx="8" fill="#161b22" stroke="#a371f7" stroke-width="1.8" />
+      <rect width="6" height="62" rx="3" fill="#a371f7" />
+      <text x="16" y="26" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">src/routes/billing.ts</text>
+      <text x="16" y="46" fill="#d2a8ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">entrypoint (depth 2)</text>
+    </g>
+
+    <!-- Depth 2: Entrypoint 2 -->
+    <g transform="translate(610, 266)">
+      <rect width="214" height="62" rx="8" fill="#161b22" stroke="#a371f7" stroke-width="1.8" />
+      <rect width="6" height="62" rx="3" fill="#a371f7" />
+      <text x="16" y="26" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">src/routes/profile.ts</text>
+      <text x="16" y="46" fill="#d2a8ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">entrypoint (depth 2)</text>
+    </g>
+
+    <!-- Depth 3: Test -->
+    <g transform="translate(610, 400)">
+      <rect width="214" height="62" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.8" />
+      <rect width="6" height="62" rx="3" fill="#3fb950" />
+      <text x="16" y="26" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">tests/billing.test.ts</text>
+      <text x="16" y="46" fill="#7ee787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">test (depth 3)</text>
+    </g>
+
+    <!-- Zoom Controls -->
+    <rect x="18" y="606" width="118" height="36" rx="8" fill="#161b22" stroke="#30363d" />
+    <rect x="26" y="612" width="26" height="24" rx="5" fill="#1f2630" stroke="#30363d" />
+    <text x="39" y="628" text-anchor="middle" fill="#e6edf3" font-family="sans-serif" font-size="13">+</text>
+    <rect x="57" y="612" width="26" height="24" rx="5" fill="#1f2630" stroke="#30363d" />
+    <text x="70" y="628" text-anchor="middle" fill="#e6edf3" font-family="sans-serif" font-size="13">-</text>
+    <rect x="88" y="612" width="42" height="24" rx="5" fill="#1f2630" stroke="#30363d" />
+    <text x="109" y="628" text-anchor="middle" fill="#e6edf3" font-family="sans-serif" font-size="10.5">Reset</text>
+
+    <!-- Language Badges Footer on Canvas -->
+    <text x="826" y="632" text-anchor="end" fill="#6e7681" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">TS / JS / Python / Go / Rust  •  Zero-LLM AST Engine</text>
+
+    <!-- Right Inspector Sidebar -->
+    <rect x="846" y="98" width="354" height="562" fill="#161b22" />
+    <line x1="846" y1="98" x2="846" y2="660" stroke="#30363d" stroke-width="1" />
+
+    <!-- Selected File -->
+    <text x="866" y="128" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em">SELECTED FILE</text>
+    <text x="866" y="152" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">src/auth/token.ts</text>
+
+    <rect x="866" y="164" width="68" height="22" rx="11" fill="rgba(248,81,73,0.16)" stroke="#f85149" />
+    <text x="900" y="179" text-anchor="middle" fill="#ffa198" font-family="sans-serif" font-size="11" font-weight="600">changed</text>
+    <rect x="942" y="164" width="58" height="22" rx="11" fill="#1f2630" />
+    <text x="971" y="179" text-anchor="middle" fill="#8b949e" font-family="sans-serif" font-size="11">depth 0</text>
+
+    <!-- Changed Symbols -->
+    <text x="866" y="216" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em">CHANGED SYMBOLS (2)</text>
+    <rect x="866" y="226" width="314" height="30" rx="6" fill="#0d1117" stroke="#30363d" />
+    <text x="878" y="245" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">verifyToken <tspan fill="#8b949e">(function, exported)</tspan></text>
+    <rect x="866" y="262" width="314" height="30" rx="6" fill="#0d1117" stroke="#30363d" />
+    <text x="878" y="281" fill="#e6edf3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">TokenClaims <tspan fill="#8b949e">(interface, exported)</tspan></text>
+
+    <line x1="846" y1="312" x2="1200" y2="312" stroke="#30363d" stroke-width="1" />
+
+    <!-- Risk Factors -->
+    <text x="866" y="340" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em">RISK FACTORS</text>
+    <rect x="866" y="350" width="314" height="32" rx="6" fill="#0d1117" stroke="#30363d" />
+    <text x="878" y="370" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">Touches 2 entrypoints: billing.ts, profile.ts</text>
+    <rect x="866" y="388" width="314" height="32" rx="6" fill="#0d1117" stroke="#30363d" />
+    <text x="878" y="408" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">Transitive impact chain (depth 3)</text>
+
+    <!-- Affected Tests -->
+    <text x="866" y="452" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em">AFFECTED TESTS (2)</text>
+    <rect x="1104" y="436" width="76" height="24" rx="6" fill="#1f2630" stroke="#30363d" />
+    <text x="1142" y="452" text-anchor="middle" fill="#e6edf3" font-family="sans-serif" font-size="11">Copy paths</text>
+
+    <rect x="866" y="468" width="314" height="30" rx="6" fill="#0d1117" stroke="#3fb950" stroke-opacity="0.55" />
+    <text x="878" y="487" fill="#7ee787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">✓ tests/auth.test.ts</text>
+    <rect x="866" y="504" width="314" height="30" rx="6" fill="#0d1117" stroke="#3fb950" stroke-opacity="0.55" />
+    <text x="878" y="523" fill="#7ee787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">✓ tests/billing.test.ts</text>
+
+    <!-- CLI Hint -->
+    <rect x="866" y="564" width="314" height="70" rx="8" fill="#0d1117" stroke="#30363d" />
+    <text x="878" y="586" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">$ npx diffmap main..HEAD \</text>
+    <text x="892" y="605" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">--format html -o impact.html</text>
+    <text x="878" y="624" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">✓ 6 nodes mapped in 18ms (0 LLM calls)</text>
+  </g>
+</svg>

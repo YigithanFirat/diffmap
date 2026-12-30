@@ -1,7 +1,7 @@
 {
   "name": "diffmap",
-  "version": "0.1.0",
-  "description": "AST-based PR blast-radius and impact analyzer for CLI and GitHub Actions",
+  "version": "0.2.0",
+  "description": "AST-based PR blast-radius and impact analyzer for TypeScript, JavaScript, Python, Go, and Rust",
   "keywords": [
     "git",
     "diff",
@@ -14,6 +14,8 @@
     "github-action",
     "typescript",
     "python",
+    "golang",
+    "rust",
     "cli"
   ],
   "homepage": "https://github.com/YigithanFirat/diffmap#readme",
@@ -54,7 +56,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "start": "node dist/cli.js"
+    "start": "node dist/cli.js",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
     "commander": "^13.1.0",

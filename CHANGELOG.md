@@ -5,6 +5,22 @@ All notable changes to `diffmap` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-31
+
+### Added
+- **Go Language Support (`src/parser/go.ts`)**:
+  - Extracts exported/unexported functions, receiver methods (`Type.Method`), structs, interfaces, type aliases, and `const`/`var` blocks.
+  - Parses `go.mod` module paths to resolve local package imports and automatically links same-package `*_test.go` files to sibling `.go` files.
+  - Recognizes `*_test.go` tests and `cmd/**/main.go` entrypoints.
+- **Rust Language Support (`src/parser/rust.ts`)**:
+  - Extracts `pub`/`private` functions, async functions, structs, enums, traits, type aliases, constants, statics, and `impl` block methods (`Type.method`).
+  - Resolves `mod foo;`, `use crate::...`, `use super::...`, `use self::...`, grouped/multi-line `use { ... }`, `pub use` barrel re-exports, and `Cargo.toml` crate names for `tests/*.rs` integration tests.
+  - Recognizes `tests/*.rs` / `*_test.rs` tests and `src/main.rs`, `src/lib.rs`, `src/bin/*.rs` entrypoints.
+- **README Hero Visual (`docs/preview.svg`)**:
+  - Crisp vector preview of `diffmap`'s interactive dark-mode blast-radius graph & inspector UI.
+- **npm Release Automation (`.github/workflows/release.yml` & `prepublishOnly`)**:
+  - Verifies typecheck, full test suite, and production build before every `npm publish` and supports automated publishing on GitHub Releases.
+
 ## [0.1.0] - 2026-12-30
 
 ### Added

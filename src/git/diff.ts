@@ -16,6 +16,8 @@ export const SUPPORTED_EXTENSIONS = new Set([
   ".mjs",
   ".cjs",
   ".py",
+  ".go",
+  ".rs",
 ]);
 
 const DEFAULT_IGNORED_DIRS = new Set([

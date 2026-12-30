@@ -1,6 +1,9 @@
 {
-  "name": "diffmap",
+  "name": "@yigithanfirat/diffmap",
   "version": "0.2.0",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "AST-based PR blast-radius and impact analyzer for TypeScript, JavaScript, Python, Go, and Rust",
   "keywords": [
     "git",

@@ -3,6 +3,7 @@
 > **AST-based PR blast-radius & impact analyzer** — turn messy git diffs into a clear symbol dependency graph, risk summary, affected test list, and interactive HTML map for **TypeScript, JavaScript, Python, Go, and Rust**.
 
 [![CI](https://github.com/YigithanFirat/diffmap/actions/workflows/ci.yml/badge.svg)](https://github.com/YigithanFirat/diffmap/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/@yigithanfirat/diffmap.svg)](https://www.npmjs.com/package/@yigithanfirat/diffmap)
 [![Release](https://img.shields.io/github/v/release/YigithanFirat/diffmap)](https://github.com/YigithanFirat/diffmap/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg)](https://nodejs.org)
@@ -35,24 +36,28 @@ Modern teams (and AI coding assistants) ship larger Pull Requests than ever, but
 ## Quick Start
 
 ```bash
-# Analyze changes against main (or default branch)
-npx diffmap main..HEAD
+# Run without installing
+npx @yigithanfirat/diffmap main..HEAD
+
+# Or install globally to use the `diffmap` command anywhere
+npm install -g @yigithanfirat/diffmap
+diffmap main..HEAD
 
 # Analyze uncommitted local changes or staged changes
-npx diffmap --working
-npx diffmap --staged
+npx @yigithanfirat/diffmap --working
+npx @yigithanfirat/diffmap --staged
 
 # Generate an interactive HTML impact map (zero-CDN single file)
-npx diffmap main..HEAD --format html -o impact.html
+npx @yigithanfirat/diffmap main..HEAD --format html -o impact.html
 
 # Output a Mermaid markdown report for PR descriptions
-npx diffmap main..HEAD --format markdown
+npx @yigithanfirat/diffmap main..HEAD --format markdown
 
 # Output machine-readable JSON for CI pipelines
-npx diffmap main..HEAD --format json
+npx @yigithanfirat/diffmap main..HEAD --format json
 
 # Fail CI if blast-radius risk reaches high or critical
-npx diffmap origin/main...HEAD --fail-on-risk high
+npx @yigithanfirat/diffmap origin/main...HEAD --fail-on-risk high
 ```
 
 ## GitHub Action

@@ -30,7 +30,7 @@
   "author": "Yigithan Firat",
   "type": "module",
   "bin": {
-    "diffmap": "./dist/cli.js"
+    "diffmap": "dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

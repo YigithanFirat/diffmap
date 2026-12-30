@@ -19,10 +19,10 @@ import type {
 } from "../types.js";
 
 const TEST_FILE_PATTERN =
-  /(?:^|\/)(?:tests?|__tests__|e2e|spec)\/|\.(?:test|spec)\.[cm]?[jt]sx?$/i;
+  /(?:^|\/)(?:tests?|__tests__|e2e|spec)\/|\.(?:test|spec)\.[cm]?[jt]sx?$|(?:^|\/)test_[^/]+\.py$|_test\.py$/i;
 
 const ENTRYPOINT_PATH_PATTERN =
-  /(?:^|\/)(?:cli|main|index|server|app|worker)\.[cm]?[jt]sx?$|(?:^|\/)(?:routes?|pages?|api|controllers?|handlers?|endpoints?)\//i;
+  /(?:^|\/)(?:cli|main|index|server|app|worker|manage|wsgi|asgi|views)\.(?:[cm]?[jt]sx?|py)$|(?:^|\/)(?:routes?|pages?|api|controllers?|handlers?|endpoints?)\//i;
 
 export function isTestFile(filePath: string): boolean {
   return TEST_FILE_PATTERN.test(normalizePosixPath(filePath));

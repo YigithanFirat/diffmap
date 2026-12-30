@@ -6,13 +6,14 @@
     "git",
     "diff",
     "ast",
-    "tree-sitter",
     "code-review",
     "pull-request",
     "blast-radius",
     "impact-analysis",
     "mermaid",
     "github-action",
+    "typescript",
+    "python",
     "cli"
   ],
   "homepage": "https://github.com/YigithanFirat/diffmap#readme",
@@ -41,6 +42,7 @@
     "dist",
     "action.yml",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "engines": {

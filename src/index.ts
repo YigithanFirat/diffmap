@@ -23,6 +23,7 @@ export {
   resolveDefaultRange,
 } from "./git/diff.js";
 export { analyzeFile, analyzeWorkspaceFiles, parseSourceCode } from "./parser/index.js";
+export { parsePythonSourceCode, resolvePythonImport } from "./parser/python.js";
 export { loadTsConfigPaths, resolveImportSpecifier, type PathAliasConfig } from "./parser/resolver.js";
 export {
   analyzeRepositoryImpact,
@@ -34,6 +35,7 @@ export {
   matchChangedSymbols,
   type AnalyzeOptions,
 } from "./graph/impact.js";
+export { formatHtmlReport } from "./reporters/html.js";
 export { formatTerminalReport } from "./reporters/terminal.js";
 export {
   buildMermaidDiagram,

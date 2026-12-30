@@ -15,7 +15,7 @@ inputs:
     required: false
     default: ""
   format:
-    description: "Output format: markdown | json | terminal"
+    description: "Output format: markdown | html | json | terminal"
     required: false
     default: "markdown"
   max-depth:

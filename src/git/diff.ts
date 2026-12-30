@@ -15,6 +15,7 @@ export const SUPPORTED_EXTENSIONS = new Set([
   ".jsx",
   ".mjs",
   ".cjs",
+  ".py",
 ]);
 
 const DEFAULT_IGNORED_DIRS = new Set([

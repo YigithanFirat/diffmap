@@ -3,6 +3,7 @@ import path from "node:path";
 import ts from "typescript";
 import { normalizePosixPath } from "../git/diff.js";
 import type { FileAnalysis, ImportReference, ParsedSymbol } from "../types.js";
+import { parsePythonSourceCode } from "./python.js";
 import { type PathAliasConfig, resolveImportSpecifier } from "./resolver.js";
 
 function getScriptKind(filePath: string): ts.ScriptKind {
@@ -47,6 +48,10 @@ export function parseSourceCode(
   aliasConfig: PathAliasConfig = { paths: [] },
 ): FileAnalysis {
   const normalizedFile = normalizePosixPath(file);
+  if (path.extname(normalizedFile).toLowerCase() === ".py") {
+    return parsePythonSourceCode(normalizedFile, code, knownFiles);
+  }
+
   const sourceFile = ts.createSourceFile(
     normalizedFile,
     code,

@@ -1,3 +1,5 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { Command } from "commander";
 import { resolveDefaultRange } from "./git/diff.js";
 import {
@@ -7,6 +9,7 @@ import {
   writeGitHubStepSummary,
 } from "./github/action.js";
 import { analyzeRepositoryImpact } from "./graph/impact.js";
+import { formatHtmlReport } from "./reporters/html.js";
 import { formatMarkdownReport } from "./reporters/mermaid.js";
 import { formatTerminalReport } from "./reporters/terminal.js";
 import type { RiskLevel } from "./types.js";
@@ -20,6 +23,7 @@ const RISK_ORDER: Record<RiskLevel, number> = {
 
 interface CliOptions {
   format: string;
+  output?: string;
   maxDepth: string;
   maxNodes: string;
   cwd?: string;
@@ -33,10 +37,11 @@ const program = new Command();
 
 program
   .name("diffmap")
-  .description("AST-based PR blast-radius and impact analyzer")
+  .description("AST-based PR blast-radius and impact analyzer for TypeScript, JavaScript, and Python")
   .version("0.1.0")
   .argument("[range]", "Git commit range to analyze (e.g. main..HEAD, origin/main...HEAD)")
-  .option("-f, --format <type>", "Output format (terminal | markdown | json)", "terminal")
+  .option("-f, --format <type>", "Output format (terminal | markdown | html | json)", "terminal")
+  .option("-o, --output <file>", "Write rendered report to a file (ideal for --format html)")
   .option("-d, --max-depth <number>", "Maximum dependency traversal depth", "5")
   .option("--max-nodes <number>", "Maximum nodes in Mermaid diagram", "30")
   .option("--cwd <path>", "Repository path to analyze")
@@ -80,12 +85,24 @@ program
     const report = await analyzeRepositoryImpact({ range, cwd, maxDepth });
     const markdown = formatMarkdownReport(report, maxNodes);
 
+    let rendered: string;
     if (format === "json") {
-      console.log(JSON.stringify(report, null, 2));
+      rendered = JSON.stringify(report, null, 2);
     } else if (format === "markdown") {
-      console.log(markdown);
+      rendered = markdown;
+    } else if (format === "html") {
+      rendered = formatHtmlReport(report);
     } else {
-      console.log(formatTerminalReport(report));
+      rendered = formatTerminalReport(report);
+    }
+
+    if (options.output) {
+      const outPath = path.resolve(cwd, options.output);
+      await mkdir(path.dirname(outPath), { recursive: true });
+      await writeFile(outPath, rendered, "utf8");
+      console.error(`diffmap: wrote ${format} report to ${outPath}`);
+    } else {
+      console.log(rendered);
     }
 
     if (isGitHubAction || options.githubComment) {

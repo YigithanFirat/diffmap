@@ -1,6 +1,48 @@
-export type { ChangedFile, ImpactNode, ImpactReport } from "./types.js";
-export { parseGitRange, getChangedFiles } from "./git/diff.js";
-export { analyzeFile } from "./parser/index.js";
-export { computeImpact } from "./graph/impact.js";
+export type {
+  ChangedFile,
+  DependencyEdge,
+  FileAnalysis,
+  FileChangeStatus,
+  ImpactNode,
+  ImpactReport,
+  ImportReference,
+  ParsedSymbol,
+  RiskLevel,
+  RiskSummary,
+  SymbolKind,
+} from "./types.js";
+export {
+  getChangedFiles,
+  getRepoRoot,
+  isSupportedSourceFile,
+  listSourceFiles,
+  normalizePosixPath,
+  parseGitRange,
+  parseNameStatusOutput,
+  parseUnifiedDiffHunks,
+  resolveDefaultRange,
+} from "./git/diff.js";
+export { analyzeFile, analyzeWorkspaceFiles, parseSourceCode } from "./parser/index.js";
+export { loadTsConfigPaths, resolveImportSpecifier, type PathAliasConfig } from "./parser/resolver.js";
+export {
+  analyzeRepositoryImpact,
+  buildReverseDependencyGraph,
+  calculateRisk,
+  computeImpact,
+  isLikelyEntrypoint,
+  isTestFile,
+  matchChangedSymbols,
+  type AnalyzeOptions,
+} from "./graph/impact.js";
 export { formatTerminalReport } from "./reporters/terminal.js";
-export { formatMarkdownReport } from "./reporters/mermaid.js";
+export {
+  buildMermaidDiagram,
+  DIFFMAP_COMMENT_MARKER,
+  formatMarkdownReport,
+} from "./reporters/mermaid.js";
+export {
+  readGitHubActionContext,
+  upsertPullRequestComment,
+  writeGitHubStepSummary,
+  type GitHubActionContext,
+} from "./github/action.js";

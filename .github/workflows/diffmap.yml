@@ -1,0 +1,41 @@
+name: PR Impact Map (diffmap)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: diffmap-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  impact:
+    name: Analyze PR Blast Radius
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run diffmap on this PR
+        id: diffmap
+        uses: ./
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          format: markdown
+          max-depth: "5"
+          max-nodes: "30"
+
+      - name: Log impact outputs
+        shell: bash
+        run: |
+          echo "Risk: ${{ steps.diffmap.outputs.risk_level }} (${{ steps.diffmap.outputs.risk_score }}/100)"
+          echo "Changed files: ${{ steps.diffmap.outputs.changed_files }}"
+          echo "Impacted files: ${{ steps.diffmap.outputs.impacted_files }}"
+          echo "Affected tests: ${{ steps.diffmap.outputs.affected_tests }}"

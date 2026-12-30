@@ -43,6 +43,8 @@ export {
 export {
   readGitHubActionContext,
   upsertPullRequestComment,
+  writeGitHubOutputs,
   writeGitHubStepSummary,
   type GitHubActionContext,
+  type UpsertCommentResult,
 } from "./github/action.js";

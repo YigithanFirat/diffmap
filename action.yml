@@ -1,5 +1,5 @@
 name: "diffmap — PR Blast-Radius Analyzer"
-description: "Analyze git diffs at the AST level and post a visual impact map and affected tests on Pull Requests."
+description: "Analyze git diffs at the AST level and post a visual Mermaid impact map, risk score, and affected tests on Pull Requests."
 author: "Yigithan Firat"
 branding:
   icon: "git-pull-request"
@@ -9,18 +9,81 @@ inputs:
   base:
     description: "Base git ref to compare against (defaults to PR base SHA)"
     required: false
+    default: ""
   head:
     description: "Head git ref to compare (defaults to PR head SHA)"
     required: false
+    default: ""
   format:
     description: "Output format: markdown | json | terminal"
     required: false
     default: "markdown"
+  max-depth:
+    description: "Maximum dependency graph traversal depth"
+    required: false
+    default: "5"
+  max-nodes:
+    description: "Maximum number of nodes rendered in the Mermaid diagram"
+    required: false
+    default: "30"
+  fail-on-risk:
+    description: "Fail the step if risk meets or exceeds level (medium | high | critical)"
+    required: false
+    default: ""
   token:
     description: "GitHub token for posting or updating PR comments"
     required: false
     default: "${{ github.token }}"
 
+outputs:
+  risk_level:
+    description: "Calculated blast-radius risk level (low | medium | high | critical)"
+    value: ${{ steps.run_diffmap.outputs.risk_level }}
+  risk_score:
+    description: "Numeric risk score (0-100)"
+    value: ${{ steps.run_diffmap.outputs.risk_score }}
+  changed_files:
+    description: "Number of changed files"
+    value: ${{ steps.run_diffmap.outputs.changed_files }}
+  impacted_files:
+    description: "Number of impacted downstream files"
+    value: ${{ steps.run_diffmap.outputs.impacted_files }}
+  affected_tests:
+    description: "Space-separated list of affected test file paths"
+    value: ${{ steps.run_diffmap.outputs.affected_tests }}
+  affected_tests_json:
+    description: "JSON array of affected test file paths"
+    value: ${{ steps.run_diffmap.outputs.affected_tests_json }}
+  report:
+    description: "Generated Markdown impact analysis report"
+    value: ${{ steps.run_diffmap.outputs.report }}
+
 runs:
-  using: "node20"
-  main: "dist/cli.js"
+  using: "composite"
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+
+    - name: Build diffmap
+      shell: bash
+      run: |
+        ACTION_DIR="${{ github.action_path }}"
+        if [ ! -f "$ACTION_DIR/dist/cli.js" ] || [ ! -d "$ACTION_DIR/node_modules" ]; then
+          npm --prefix "$ACTION_DIR" ci
+          npm --prefix "$ACTION_DIR" run build
+        fi
+
+    - name: Run diffmap analysis
+      id: run_diffmap
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        INPUT_BASE: ${{ inputs.base }}
+        INPUT_HEAD: ${{ inputs.head }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_MAX_DEPTH: ${{ inputs.max-depth }}
+        INPUT_MAX_NODES: ${{ inputs.max-nodes }}
+        INPUT_FAIL_ON_RISK: ${{ inputs.fail-on-risk }}
+      run: node "${{ github.action_path }}/dist/cli.js" --github-comment

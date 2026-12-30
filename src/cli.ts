@@ -3,6 +3,7 @@ import { resolveDefaultRange } from "./git/diff.js";
 import {
   readGitHubActionContext,
   upsertPullRequestComment,
+  writeGitHubOutputs,
   writeGitHubStepSummary,
 } from "./github/action.js";
 import { analyzeRepositoryImpact } from "./graph/impact.js";
@@ -42,7 +43,10 @@ program
   .option("--staged", "Analyze staged changes (git diff --cached)")
   .option("--working", "Analyze all uncommitted changes against HEAD")
   .option("--github-comment", "Post or update a PR comment when running in GitHub Actions")
-  .option("--fail-on-risk <level>", "Exit with code 2 if risk meets or exceeds level (medium | high | critical)")
+  .option(
+    "--fail-on-risk <level>",
+    "Exit with code 2 if risk meets or exceeds level (medium | high | critical)",
+  )
   .action(async (rangeArg: string | undefined, options: CliOptions) => {
     const cwd = options.cwd ?? process.cwd();
     const isGitHubAction = process.env.GITHUB_ACTIONS === "true";
@@ -65,11 +69,15 @@ program
     }
 
     const format = process.env.INPUT_FORMAT || options.format;
-    const maxDepth = Number.parseInt(options.maxDepth, 10) || 5;
-    const maxNodes = Number.parseInt(options.maxNodes, 10) || 30;
+    const maxDepth =
+      Number.parseInt(process.env.INPUT_MAX_DEPTH || options.maxDepth, 10) || 5;
+    const maxNodes =
+      Number.parseInt(process.env.INPUT_MAX_NODES || options.maxNodes, 10) || 30;
+    const failOnRisk = (process.env.INPUT_FAIL_ON_RISK || options.failOnRisk) as
+      | RiskLevel
+      | undefined;
 
     const report = await analyzeRepositoryImpact({ range, cwd, maxDepth });
-
     const markdown = formatMarkdownReport(report, maxNodes);
 
     if (format === "json") {
@@ -80,16 +88,24 @@ program
       console.log(formatTerminalReport(report));
     }
 
-    if (ghCtx && (options.githubComment || isGitHubAction)) {
+    if (isGitHubAction || options.githubComment) {
+      await writeGitHubOutputs(report, markdown);
       await writeGitHubStepSummary(markdown);
-      const result = await upsertPullRequestComment(ghCtx, markdown);
-      console.error(`diffmap: ${result.action} PR comment at ${result.url}`);
     }
 
-    if (options.failOnRisk && options.failOnRisk in RISK_ORDER) {
-      if (RISK_ORDER[report.risk.level] >= RISK_ORDER[options.failOnRisk]) {
+    if (ghCtx && (options.githubComment || isGitHubAction)) {
+      const result = await upsertPullRequestComment(ghCtx, markdown);
+      if (result.action === "skipped") {
+        console.error(`diffmap: skipped PR comment (${result.reason ?? "unknown reason"})`);
+      } else {
+        console.error(`diffmap: ${result.action} PR comment at ${result.url}`);
+      }
+    }
+
+    if (failOnRisk && failOnRisk in RISK_ORDER) {
+      if (RISK_ORDER[report.risk.level] >= RISK_ORDER[failOnRisk]) {
         console.error(
-          `diffmap: risk level "${report.risk.level}" meets/exceeds threshold "${options.failOnRisk}"`,
+          `diffmap: risk level "${report.risk.level}" meets/exceeds threshold "${failOnRisk}"`,
         );
         process.exit(2);
       }

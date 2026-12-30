@@ -58,12 +58,20 @@ jobs:
   diffmap:
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pull-requests: write
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: YigithanFirat/diffmap@v0.1
+
+      - id: diffmap
+        uses: YigithanFirat/diffmap@main
+
+      # Optional: run only affected tests first for faster CI feedback
+      - name: Run affected tests
+        if: steps.diffmap.outputs.affected_tests != ''
+        run: npx vitest run ${{ steps.diffmap.outputs.affected_tests }}
 ```
 
 ## Architecture

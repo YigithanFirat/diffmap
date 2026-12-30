@@ -1,10 +1,15 @@
 # diffmap
 
-> **AST-based PR blast-radius & impact analyzer** — turn messy git diffs into a clear symbol dependency graph, risk summary, affected test list, and interactive HTML map for **TypeScript, JavaScript, and Python**.
+> **AST-based PR blast-radius & impact analyzer** — turn messy git diffs into a clear symbol dependency graph, risk summary, affected test list, and interactive HTML map for **TypeScript, JavaScript, Python, Go, and Rust**.
 
 [![CI](https://github.com/YigithanFirat/diffmap/actions/workflows/ci.yml/badge.svg)](https://github.com/YigithanFirat/diffmap/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/YigithanFirat/diffmap)](https://github.com/YigithanFirat/diffmap/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg)](https://nodejs.org)
+
+<p align="center">
+  <img src="./docs/preview.svg" alt="diffmap interactive HTML blast-radius impact map preview" width="100%" />
+</p>
 
 ---
 
@@ -14,23 +19,18 @@ Modern teams (and AI coding assistants) ship larger Pull Requests than ever, but
 
 `diffmap` parses your codebase and git diff at the AST level (zero LLM required, 100% local & deterministic) to answer three questions in seconds:
 
-1. **What symbols actually changed?** (functions, classes, methods, exported hooks, types)
+1. **What symbols actually changed?** (functions, classes, methods, structs, traits, exported hooks, types)
 2. **What is the blast radius?** (which modules, routes, and callers depend on them — with symbol-level precision through barrel re-exports)
 3. **Which tests should run first?** (affected unit/integration test files for faster CI feedback)
 
-```mermaid
-flowchart LR
-  A["src/auth/token.ts<br/>verifyToken"] -->|"verifyToken"| B["src/middleware/auth.ts"]
-  B --> C["src/routes/billing.ts"]
-  B --> D["src/routes/profile.ts"]
-  A -.-> T1["tests/auth.test.ts"]
-  C -.-> T2["tests/billing.test.ts"]
-```
-
 ## Supported Languages
 
-- **TypeScript / JavaScript** (`.ts`, `.tsx`, `.mts`, `.cts`, `.js`, `.jsx`, `.mjs`, `.cjs`) — ESM imports, re-exports, dynamic `import()`, `require()`, `.js -> .ts` mappings, and `tsconfig.json` `paths` aliases.
-- **Python** (`.py`) — `def` / `async def` / `class` / methods / decorators / `__all__`, relative & absolute imports, `src/` layouts, and `__init__.py` re-exports.
+| Language | Extensions | Highlights |
+| --- | --- | --- |
+| **TypeScript / JavaScript** | `.ts`, `.tsx`, `.mts`, `.cts`, `.js`, `.jsx`, `.mjs`, `.cjs` | ESM imports, barrel re-exports, dynamic `import()`, `require()`, `.js -> .ts` mappings, `tsconfig.json` `paths` aliases |
+| **Python** | `.py` | `def` / `async def` / `class` / methods / decorators / `__all__`, relative & absolute imports, `src/` layouts, `__init__.py` re-exports |
+| **Go** | `.go` | Exported/unexported funcs, receiver methods, structs, interfaces, `go.mod` module resolution, automatic same-package `*_test.go` linking |
+| **Rust** | `.rs` | `pub` funcs/structs/enums/traits/`impl` methods, `mod`, `use crate::`/`super::`/`self::`, `pub use` re-exports, `Cargo.toml` crate resolution for `tests/*.rs` |
 
 ## Quick Start
 
@@ -76,7 +76,7 @@ jobs:
           fetch-depth: 0
 
       - id: diffmap
-        uses: YigithanFirat/diffmap@v0.1.0
+        uses: YigithanFirat/diffmap@v0.2.0
 
       # Optional: run only affected tests first for faster CI feedback
       - name: Run affected tests
@@ -105,8 +105,10 @@ src/
 ├── git/diff.ts           # Git diff hunk parser & tracked file scanner
 ├── parser/
 │   ├── index.ts          # TypeScript/JS AST extractor & multi-language router
+│   ├── resolver.ts       # Relative, ESM .js->.ts, barrel & tsconfig paths resolver
 │   ├── python.ts         # Python AST & module import resolver
-│   └── resolver.ts       # Relative, ESM .js->.ts, barrel & tsconfig paths resolver
+│   ├── go.ts             # Go AST, go.mod & same-package test resolver
+│   └── rust.ts           # Rust AST, Cargo.toml & pub-use module resolver
 ├── graph/impact.ts       # Symbol-aware blast-radius traversal & risk scorer
 ├── github/action.ts      # GitHub Action PR comment upserter, outputs & step summary
 └── reporters/
@@ -117,15 +119,16 @@ src/
 
 ## Roadmap
 
-- [x] Repository scaffold, TypeScript toolchain, CI & test setup
 - [x] Git diff hunk & changed-file parser (`--staged`, `--working`, ranges)
 - [x] TypeScript / JavaScript AST symbol & import graph engine (`tsconfig.json` paths + barrel re-exports)
 - [x] Python AST symbol & import graph engine (`__init__.py` re-exports, relative/absolute imports)
+- [x] Go AST symbol & `go.mod` package resolver (including same-package `*_test.go`)
+- [x] Rust AST symbol & `Cargo.toml` crate/module resolver (including `pub use` re-exports)
 - [x] Symbol-aware blast-radius traversal, risk scoring & affected test discovery
 - [x] Terminal tree, Mermaid PR markdown & interactive HTML reporters (`--format html -o`)
-- [x] Portable composite GitHub Action + self-dogfooding PR workflow
-- [ ] Go & Rust language support
-- [ ] Publish `diffmap` to npm registry
+- [x] Portable composite GitHub Action + self-dogfooding PR workflow + npm publish workflow
+- [ ] Java / C# language support
+- [ ] Optional LLM natural-language PR summary plugin
 
 ## Local Development
 

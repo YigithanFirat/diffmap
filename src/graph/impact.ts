@@ -5,8 +5,10 @@ import {
   listSourceFiles,
   normalizePosixPath,
 } from "../git/diff.js";
+import { loadGoModuleName } from "../parser/go.js";
 import { analyzeWorkspaceFiles } from "../parser/index.js";
 import { loadTsConfigPaths } from "../parser/resolver.js";
+import { loadRustCrateName } from "../parser/rust.js";
 import type {
   ChangedFile,
   DependencyEdge,
@@ -19,10 +21,10 @@ import type {
 } from "../types.js";
 
 const TEST_FILE_PATTERN =
-  /(?:^|\/)(?:tests?|__tests__|e2e|spec)\/|\.(?:test|spec)\.[cm]?[jt]sx?$|(?:^|\/)test_[^/]+\.py$|_test\.py$/i;
+  /(?:^|\/)(?:tests?|__tests__|e2e|spec)\/|\.(?:test|spec)\.[cm]?[jt]sx?$|(?:^|\/)test_[^/]+\.py$|_test\.(?:py|go|rs)$/i;
 
 const ENTRYPOINT_PATH_PATTERN =
-  /(?:^|\/)(?:cli|main|index|server|app|worker|manage|wsgi|asgi|views)\.(?:[cm]?[jt]sx?|py)$|(?:^|\/)(?:routes?|pages?|api|controllers?|handlers?|endpoints?)\//i;
+  /(?:^|\/)(?:cli|main|index|server|app|worker|manage|wsgi|asgi|views|lib)\.(?:[cm]?[jt]sx?|py|go|rs)$|(?:^|\/)(?:routes?|pages?|api|controllers?|handlers?|endpoints?|cmd|bin)\//i;
 
 export function isTestFile(filePath: string): boolean {
   return TEST_FILE_PATTERN.test(normalizePosixPath(filePath));
@@ -387,13 +389,19 @@ export async function analyzeRepositoryImpact(options: AnalyzeOptions): Promise<
   const maxDepth = options.maxDepth ?? 5;
   const repoRoot = await getRepoRoot(cwd);
 
-  const [changedFiles, sourceFiles, aliasConfig] = await Promise.all([
+  const [changedFiles, sourceFiles, aliasConfig, goModuleName, rustCrateName] = await Promise.all([
     getChangedFiles(options.range, repoRoot),
     listSourceFiles(repoRoot),
     loadTsConfigPaths(repoRoot),
+    loadGoModuleName(repoRoot),
+    loadRustCrateName(repoRoot),
   ]);
 
-  const analyses = await analyzeWorkspaceFiles(sourceFiles, repoRoot, aliasConfig);
+  const analyses = await analyzeWorkspaceFiles(sourceFiles, repoRoot, aliasConfig, {
+    aliasConfig,
+    goModuleName,
+    rustCrateName,
+  });
 
   const enrichedChangedFiles: ChangedFile[] = changedFiles.map((cf) => {
     const analysis = analyses.get(normalizePosixPath(cf.path));

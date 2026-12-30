@@ -3,8 +3,16 @@ import path from "node:path";
 import ts from "typescript";
 import { normalizePosixPath } from "../git/diff.js";
 import type { FileAnalysis, ImportReference, ParsedSymbol } from "../types.js";
+import { parseGoSourceCode } from "./go.js";
 import { parsePythonSourceCode } from "./python.js";
 import { type PathAliasConfig, resolveImportSpecifier } from "./resolver.js";
+import { parseRustSourceCode } from "./rust.js";
+
+export interface ParseWorkspaceContext {
+  aliasConfig?: PathAliasConfig;
+  goModuleName?: string | null;
+  rustCrateName?: string | null;
+}
 
 function getScriptKind(filePath: string): ts.ScriptKind {
   const ext = path.extname(filePath).toLowerCase();
@@ -46,12 +54,21 @@ export function parseSourceCode(
   code: string,
   knownFiles: Set<string> = new Set(),
   aliasConfig: PathAliasConfig = { paths: [] },
+  context: ParseWorkspaceContext = {},
 ): FileAnalysis {
   const normalizedFile = normalizePosixPath(file);
-  if (path.extname(normalizedFile).toLowerCase() === ".py") {
+  const ext = path.extname(normalizedFile).toLowerCase();
+  if (ext === ".py") {
     return parsePythonSourceCode(normalizedFile, code, knownFiles);
   }
+  if (ext === ".go") {
+    return parseGoSourceCode(normalizedFile, code, knownFiles, context.goModuleName ?? null);
+  }
+  if (ext === ".rs") {
+    return parseRustSourceCode(normalizedFile, code, knownFiles, context.rustCrateName ?? null);
+  }
 
+  const effectiveAliasConfig = context.aliasConfig ?? aliasConfig;
   const sourceFile = ts.createSourceFile(
     normalizedFile,
     code,
@@ -70,7 +87,7 @@ export function parseSourceCode(
     isTypeOnly: boolean,
     isReExport: boolean,
   ): void => {
-    const resolvedPath = resolveImportSpecifier(normalizedFile, specifier, knownFiles, aliasConfig);
+    const resolvedPath = resolveImportSpecifier(normalizedFile, specifier, knownFiles, effectiveAliasConfig);
     imports.push({
       specifier,
       resolvedPath,
@@ -277,17 +294,19 @@ export async function analyzeFile(
   repoRoot: string = process.cwd(),
   knownFiles: Set<string> = new Set(),
   aliasConfig: PathAliasConfig = { paths: [] },
+  context: ParseWorkspaceContext = {},
 ): Promise<FileAnalysis> {
   const normalizedFile = normalizePosixPath(file);
   const absPath = path.isAbsolute(file) ? file : path.join(repoRoot, normalizedFile);
   const code = await readFile(absPath, "utf8");
-  return parseSourceCode(normalizedFile, code, knownFiles, aliasConfig);
+  return parseSourceCode(normalizedFile, code, knownFiles, aliasConfig, context);
 }
 
 export async function analyzeWorkspaceFiles(
   files: string[],
   repoRoot: string,
   aliasConfig: PathAliasConfig,
+  context: ParseWorkspaceContext = {},
 ): Promise<Map<string, FileAnalysis>> {
   const knownFiles = new Set(files.map(normalizePosixPath));
   const analyses = new Map<string, FileAnalysis>();
@@ -295,7 +314,7 @@ export async function analyzeWorkspaceFiles(
   await Promise.all(
     files.map(async (file) => {
       try {
-        const analysis = await analyzeFile(file, repoRoot, knownFiles, aliasConfig);
+        const analysis = await analyzeFile(file, repoRoot, knownFiles, aliasConfig, context);
         analyses.set(analysis.file, analysis);
       } catch {
         // Skip unreadable or deleted files gracefully

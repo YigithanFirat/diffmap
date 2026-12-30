@@ -22,8 +22,15 @@ export {
   parseUnifiedDiffHunks,
   resolveDefaultRange,
 } from "./git/diff.js";
-export { analyzeFile, analyzeWorkspaceFiles, parseSourceCode } from "./parser/index.js";
+export {
+  analyzeFile,
+  analyzeWorkspaceFiles,
+  parseSourceCode,
+  type ParseWorkspaceContext,
+} from "./parser/index.js";
+export { loadGoModuleName, parseGoSourceCode, resolveGoImport } from "./parser/go.js";
 export { parsePythonSourceCode, resolvePythonImport } from "./parser/python.js";
+export { loadRustCrateName, parseRustSourceCode, resolveRustUse } from "./parser/rust.js";
 export { loadTsConfigPaths, resolveImportSpecifier, type PathAliasConfig } from "./parser/resolver.js";
 export {
   analyzeRepositoryImpact,

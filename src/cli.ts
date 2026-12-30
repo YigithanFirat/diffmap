@@ -37,8 +37,10 @@ const program = new Command();
 
 program
   .name("diffmap")
-  .description("AST-based PR blast-radius and impact analyzer for TypeScript, JavaScript, and Python")
-  .version("0.1.0")
+  .description(
+    "AST-based PR blast-radius and impact analyzer for TypeScript, JavaScript, Python, Go, and Rust",
+  )
+  .version("0.2.0")
   .argument("[range]", "Git commit range to analyze (e.g. main..HEAD, origin/main...HEAD)")
   .option("-f, --format <type>", "Output format (terminal | markdown | html | json)", "terminal")
   .option("-o, --output <file>", "Write rendered report to a file (ideal for --format html)")
